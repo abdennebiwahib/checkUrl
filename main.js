@@ -24,8 +24,11 @@ inputTag.oninput = function() {
     statusText.style.color = "blue";
 
     timer = setTimeout(async () => {
-        const result = await checkUrl(val);
+        const currentRequestVal = val; 
         
+        const result = await checkUrl(currentRequestVal);
+        if (inputTag.value.trim() !== currentRequestVal) return;
+       
         if (result.found) {
             statusText.innerText = "Exists/ Type: " + result.type;
             statusText.style.color = "green";
